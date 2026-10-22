@@ -1,0 +1,37 @@
+# Python caches and environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Package build artifacts
+build/
+dist/
+*.egg-info/
+
+# Local datasets and experiment outputs
+/data/
+/cache/
+/results/
+/local_jobs/
+*.log
+*.out
+*.npz
+*.npy
+*.pt
+*.pth
+*.ckpt
+
+# Editor and machine settings
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example

@@ -1,0 +1,11 @@
+--tag f_eegnet_won --train_tags f_eegnet_2a f_eegnet_2b f_eegnet_obmi --xdata_only --monitors mon_noDT
+--tag f_eegnet_bench --reps 2 --suffix _r2 --monitors mon_noDT
+--tag f_eegnet_won --reps 2 --suffix _r2 --monitors mon_noDT
+--tag f_eegnet_mssvep --train_tags f_eegnet_2a f_eegnet_2b f_eegnet_obmi f_eegnet_bench f_eegnet_won f_eegnet_merp --xdata_only --monitors mon_noDT
+--tag f_eegnet_obmi --train_tags f_eegnet_2a f_eegnet_2b --xdata_only --monitors mon_noDT
+--tag f_eegnet_mssvep --train_tags f_eegnet_2a f_eegnet_2b f_eegnet_obmi --xdata_only --monitors mon_noDT
+--tag f_eegnet_obmi --reps 2 --suffix _r2 --monitors mon_noDT
+--tag f_eegnet_2a --reps 2 --suffix _r2 --monitors mon_noDT
+--tag f_eegnet_mssvep --reps 2 --suffix _r2 --monitors mon_noDT
+--tag f_eegnet_2b --reps 2 --suffix _r2 --monitors mon_noDT
+--tag f_eegnet_merp --reps 2 --suffix _r2 --monitors mon_noDT

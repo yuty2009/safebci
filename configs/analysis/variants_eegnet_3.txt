@@ -1,0 +1,10 @@
+--tag f_eegnet_bench --train_tags f_eegnet_2a f_eegnet_2b f_eegnet_obmi f_eegnet_mssvep f_eegnet_won f_eegnet_merp --xdata_only --monitors mon_noDT
+--tag f_eegnet_bench --kinds transient --suffix _transient --monitors mon_noDT
+--tag f_eegnet_won --kinds transient --suffix _transient --monitors mon_noDT
+--tag f_eegnet_merp --train_tags f_eegnet_2a f_eegnet_2b f_eegnet_obmi --xdata_only --monitors mon_noDT
+--tag f_eegnet_merp --train_tags f_eegnet_2a f_eegnet_2b f_eegnet_obmi f_eegnet_bench f_eegnet_mssvep f_eegnet_won --xdata_only --monitors mon_noDT
+--tag f_eegnet_2b --kinds transient --suffix _transient --monitors mon_noDT
+--tag f_eegnet_merp --kinds transient --suffix _transient --monitors mon_noDT
+--tag f_eegnet_obmi --kinds transient --suffix _transient --monitors mon_noDT
+--tag f_eegnet_2a --kinds transient --suffix _transient --monitors mon_noDT
+--tag f_eegnet_mssvep --kinds transient --suffix _transient --monitors mon_noDT
