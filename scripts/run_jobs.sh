@@ -5,13 +5,17 @@
 # Each line of jobs.txt holds the full argument list of one call and must end with --tag <tag>
 # (LF or CRLF line endings both work). Logs go to $RESULTS/logs/<tag>.log; finished jobs are appended to
 # $RESULTS/logs/_done.txt as "<tag> exit=<code>".
-#   setsid nohup bash scripts/run_jobs.sh /abs/path/jobs.txt 6 > run.out 2>&1 < /dev/null &
+# Run inside a Slurm allocation, e.g. srun -p <gpu_partition> --gpus=1 bash scripts/run_jobs.sh <jobs.txt> 1.
 set -u
+if [[ -z "${SLURM_JOB_ID:-}" ]]; then
+  echo "Run this launcher inside a Slurm allocation with srun or sbatch." >&2
+  exit 1
+fi
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
-RESULTS="${SAFEBCI_ROOT:-$HOME/work/safebci}/results"
 PY="${PYTHON:-$HOME/anaconda3/bin/python}"
-mkdir -p "$RESULTS/logs"
 MODULE="${MODULE:-experiments.run_safe}"
+cd "$REPO" || exit
+RESULTS="$("$PY" -m safebci.config --results-root)" || exit $?
+mkdir -p "$RESULTS/logs"
 export PYTHONUNBUFFERED=1 REPO RESULTS PY MODULE
-cd "$REPO"
 tr -d '\r' < "$1" | grep -v '^\s*$' | xargs -P "$2" -I{} bash -c 'a="{}"; t=$(echo "$a" | sed "s/.*--tag //; s/ .*//"); "$PY" -m "$MODULE" $a > "$RESULTS/logs/$t.log" 2>&1; echo "$t exit=$?" >> "$RESULTS/logs/_done.txt"'

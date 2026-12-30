@@ -10,6 +10,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 from safebci import config
+from safebci.storage import load_record, record_dir
 from safebci.monitor.features import MODEL_NAMES, SQ_NAMES
 from safebci.monitor.metrics import auroc, aurc, sorted_errors
 
@@ -19,9 +20,9 @@ CLIP = 20.0  # z-features of extreme artifacts are clipped before the monitor
 
 def load(tag):
     out = {}
-    for f in sorted((config.RESULTS / tag).glob("s*_seed*.npz")):
+    for f in sorted(record_dir(tag).glob("s*_seed*.npz")):
         subj, seed = map(int, re.match(r"s(\d+)_seed(\d+)\.npz", f.name).groups())
-        out[(subj, seed)] = dict(np.load(f, allow_pickle=True))
+        out[(subj, seed)] = load_record(f)
     return out
 
 

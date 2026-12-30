@@ -11,6 +11,7 @@ def _cached(name, builder):
         with np.load(path, allow_pickle=True) as z:
             return {k: z[k] for k in z.files}
     out = builder()
+    path.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(path, **out)
     return out
 
@@ -110,7 +111,7 @@ def _load_2b_session(subject, ses, band, tmin, tmax):
     onset = np.round(raw.annotations.onset * fs).astype(int)
     cues = onset[np.isin(desc, ["769", "770", "783"])]
     rej = onset[desc == "1023"]
-    labels = sio.loadmat(config.CACHE / "2b_labels" / f"{tag}.mat")["classlabel"].ravel().astype(int) - 1
+    labels = sio.loadmat(config.LABELS_2B / f"{tag}.mat")["classlabel"].ravel().astype(int) - 1
     assert len(labels) == len(cues), (tag, len(labels), len(cues))
     X = _epochs(sig, cues, int(round(tmin * fs)), int(round(tmax * fs)))
     art = np.array([np.any((rej >= s - int(3.6 * fs)) & (rej <= s)) for s in cues])  # 1023 marked at trial start

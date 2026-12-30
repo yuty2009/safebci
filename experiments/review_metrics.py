@@ -27,7 +27,7 @@ from safebci import config
 from safebci.monitor.metrics import auroc, sorted_errors
 from safebci.monitor.scoring import FEAT_ALL, all_scores, conds_of, fit_monitor, load, meta_xy
 
-QS = [0.1, 0.2, 0.3, 0.5]
+QS = [round(0.05 * i, 2) for i in range(1, 21)]
 CCRS = [0.05, 0.1, 0.2, 0.3]
 RISKS = [0.1, 0.2, 0.3]
 METHODS = ["ens_msp", "gate", "mon_noDT", "mon_clean", "mon_noMC", "mon_pert", "mon_2s"]
@@ -69,7 +69,7 @@ def frozen(u, correct, tau, y=None, yhat=None):
         t, nt = y == 1, y == 0
         r.update(f_hit=(keep & t & (yhat == 1)).sum() / max(1, t.sum()),          # targets accepted and detected
                  f_fa=(keep & nt & (yhat == 1)).sum() / max(1, nt.sum()),         # non-targets accepted as 'target'
-                 f_acc_tfrac=(keep & t).sum() / max(1, keep.sum()))               # share of targets among accepted
+                 f_acc_tfrac=(keep & t).sum() / keep.sum() if keep.any() else np.nan)  # share of targets among accepted
     return r
 
 

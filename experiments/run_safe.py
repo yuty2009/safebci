@@ -7,7 +7,7 @@ Per subject x seed:
   3. META data for the safety monitor: each held-out fold, clean + R procedurally perturbed copies (artgen.py),
      scored by its own out-of-fold decoder; label = decoder is wrong. No test-condition structure is used.
   4. Features of CAL and of every test condition are computed with each of the K decoders.
-Everything is stored in an npz; the monitor itself is fitted in experiments/analyze_safe.py (per-subject or leave-one-subject-out).
+Predictions are stored in results and features under the data root; the monitor is fitted in experiments/analyze_safe.py.
 
     python -m experiments.run_safe --dataset bciiv2a --subjects 1-9 --seeds 0 1 2 --tag safe_2a
 """
@@ -24,6 +24,7 @@ from safebci.data.protocol import get_data, group_kfold, group_split
 from safebci.models.train import DEV, fit_decoder
 from safebci.monitor.features import FeatRef, SQRef, model_feats
 from safebci.utils import parse_range
+from safebci.storage import record_complete, save_record
 
 
 # ----------------------------------------------------------------------------- main
@@ -53,7 +54,9 @@ def main():
     args = ap.parse_args()
 
     out_dir = config.RESULTS / args.tag
+    rec_dir = config.RECORDS / args.tag
     out_dir.mkdir(parents=True, exist_ok=True)
+    rec_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "args.json").write_text(json.dumps(vars(args), indent=2))
 
     for subj in parse_range(args.subjects):
@@ -61,7 +64,7 @@ def main():
         perturb.BAND = D["band"]
         XT, yT, gT, n_cls = D["XT"], D["yT"], D["gT"], D["n_cls"]
         for seed in args.seeds:
-            if args.skip_existing and (out_dir / f"s{subj}_seed{seed}.npz").exists():
+            if args.skip_existing and record_complete(rec_dir / f"s{subj}_seed{seed}.npz"):
                 continue
             t0 = time.time()
             rng = np.random.default_rng([seed, subj, 7])
@@ -112,7 +115,7 @@ def main():
             for c, (P, Fm) in per_model.items():
                 rec[f"{c}/probs"] = np.stack(P)   # (K, N, n_cls)
                 rec[f"{c}/f"] = np.stack(Fm)      # (K, N, F)
-            np.savez_compressed(out_dir / f"s{subj}_seed{seed}.npz", **rec)
+            save_record(rec_dir / f"s{subj}_seed{seed}.npz", rec)
             accs = {c: (rec[f"{c}/probs"].mean(0).argmax(1) == rec[f"{c}/y"]).mean() for c in tests}
             meta_err = rec["meta/wrong"][rec["meta/rep"] > 0].mean()
             print(f"[{args.dataset} s{subj} seed{seed}] ens acc clean {accs['clean']:.3f} | "

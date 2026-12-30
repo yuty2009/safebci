@@ -1,6 +1,0 @@
---dataset mamem1_ssvep --subjects 1-11 --seeds 0 1 2 --arch eegnet --epochs 600 --lr 2e-3 --tag f_eegnet_mamem1
---dataset mamem1_ssvep --subjects 1-11 --seeds 0 1 2 --arch eegnet --epochs 600 --lr 2e-3 --aug 0.25 --aug_snr_lo 0 --aug_pgain 0 --tag f_eegnet_mamem1_aug
---dataset mamem1_ssvep --subjects 1-11 --seeds 0 1 2 --arch shallow --epochs 600 --lr 2e-3 --tag f_shallow_mamem1
---dataset mamem1_ssvep --subjects 1-11 --seeds 0 1 2 --arch shallow --epochs 600 --lr 2e-3 --aug 0.25 --aug_snr_lo 0 --aug_pgain 0 --tag f_shallow_mamem1_aug
---dataset mamem1_ssvep --subjects 1-11 --seeds 0 1 2 --arch deep --epochs 600 --lr 2e-3 --tag f_deep_mamem1
---dataset mamem1_ssvep --subjects 1-11 --seeds 0 1 2 --arch deep --epochs 600 --lr 2e-3 --aug 0.25 --aug_snr_lo 0 --aug_pgain 0 --tag f_deep_mamem1_aug

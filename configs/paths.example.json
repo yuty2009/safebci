@@ -1,0 +1,14 @@
+{
+  "data_root": "~/data/eegdata",
+  "results_root": "~/work/safebci/results",
+  "preprocessed_root": "safebci/preprocessed",
+  "features_root": "safebci/features",
+  "records_root": "safebci/records",
+  "labels_2b": "safebci/external/bciiv2b_labels",
+  "datasets": {
+    "bciiv2a": "motorimagery/bciiv2a",
+    "bciiv2b": "motorimagery/bciiv2b",
+    "bciiv1": "motorimagery/bciiv1",
+    "eegdenoisenet": "safebci/artifacts/EEGdenoiseNet-master/data"
+  }
+}
